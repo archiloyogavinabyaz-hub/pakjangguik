@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Pak Jangguik - Rempah dan Kopi Pilihan dari Bumi Nusantara</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (Sans-serif) & Lora (Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFDF2',
+            darkBrown: '#462E23',
+            oliveBrown: '#644E32',
+            warmTaupe: '#7B675D',
+            textDark: '#3B281E',
+          },
+          fontFamily: {
+            sans: ['Inter', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth subtle hover transitions for cards and interactive links */
+    .product-card img {
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .product-card:hover img {
+      transform: scale(1.05);
+    }
+    .category-card img {
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .category-card:hover img {
+      transform: scale(1.06);
+    }
+    .order-box {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .order-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(70, 46, 35, 0.28);
+    }
+  </style>
+</head>
+<body class="bg-cream text-textDark font-sans antialiased overflow-x-hidden selection:bg-darkBrown selection:text-white">
+
+  <!-- Reusable SVG Logo Definition ("traditional spice") -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <defs>
+      <path id="logoTextArc" d="M 16,66 A 46,46 0 0,0 104,66" />
+    </defs>
+    <g id="traditional-spice-logo">
+      <!-- Clove / Traditional Spice Icon -->
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Center Clove -->
+        <path d="M56 72 L56 44" />
+        <path d="M64 72 L64 44" />
+        <path d="M52 44 Q60 32 68 44" />
+        <circle cx="60" cy="34" r="4.5" />
+        <path d="M54 37 L48 30 M66 37 L72 30" />
+        <!-- Left Clove -->
+        <path d="M50 74 L38 48" />
+        <path d="M55 72 L44 45" />
+        <path d="M35 49 Q37 36 47 43" />
+        <circle cx="38" cy="39" r="3.8" />
+        <path d="M34 42 L28 38 M42 36 L44 30" />
+        <!-- Right Clove -->
+        <path d="M70 74 L82 48" />
+        <path d="M65 72 L76 45" />
+        <path d="M85 49 Q83 36 73 43" />
+        <circle cx="82" cy="39" r="3.8" />
+        <path d="M86 42 L92 38 M78 36 L76 30" />
+      </g>
+      <!-- Curved Text -->
+      <text fill="currentColor" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">
+        <textPath href="#logoTextArc" startOffset="50%" text-anchor="middle">
+          traditional spice
+        </textPath>
+      </text>
+    </g>
+  </svg>
+
+  <!-- 1. HERO SECTION -->
+  <header class="relative w-full min-h-[600px] lg:min-h-[680px] flex flex-col justify-between overflow-hidden bg-darkBrown">
+    <!-- Background Image: Close-up of assorted spices in wooden bowls & spoons -->
+    <img
+      src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1920&q=85"
+      alt="Aneka rempah tradisional dalam mangkuk kayu dan sendok kayu"
+      onerror="this.onerror=null;this.src='https://placehold.co/1920x900/462E23/FFFDF2?text=Toko+Pak+Jangguik';"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+    <!-- Dark overlay for legibility -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60"></div>
+
+    <!-- Top-Left Logo -->
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 pt-6 sm:pt-8">
+      <a href="#" class="inline-block text-white hover:opacity-90 transition-opacity" aria-label="Traditional Spice - Toko Pak Jangguik">
+        <svg viewBox="0 0 120 110" class="w-24 h-24 sm:w-28 sm:h-28">
+          <use href="#traditional-spice-logo" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Middle-Left Title & Subtitle -->
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 my-auto py-12">
+      <h1 class="text-white font-sans font-normal text-4xl sm:text-6xl md:text-7xl lg:text-[82px] tracking-tight leading-[1.08] drop-shadow-sm">
+        Toko Pak Jangguik
+      </h1>
+      <p class="text-white/95 font-sans text-sm sm:text-base md:text-lg mt-4 sm:mt-6 tracking-wide">
+        
+      </p>
+    </div>
+
+    <!-- Bottom-Right CTA Link -->
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 pb-8 sm:pb-12 flex justify-end">
+      <a
+        href="#menerima-order"
+        class="group inline-flex items-center gap-6 sm:gap-10 pb-2 border-b border-white text-white font-sans text-base sm:text-lg hover:text-cream hover:border-cream transition-colors"
+      >
+        <span>Order fresh today</span>
+        <svg
+          class="w-5 h-5 sm:w-6 sm:h-6 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. SECTION "Tentang Usaha" -->
+    <section id="tentang" class="w-full bg-cream py-16 sm:py-20 lg:py-24">
+      <div class="w-full max-w-[1280px] mx-auto px-6 sm:px-10 md:px-12">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pb-3 border-b border-textDark">
+          <h2 class="text-textDark font-sans font-normal text-3xl sm:text-4xl md:text-[42px] tracking-tight">
+            Tentang Usaha
+          </h2>
+          <p class="text-textDark font-sans text-xs sm:text-sm md:text-[15px]">
+            Rempah dan Kopi Pilihan dari Bumi Nusantara
+          </p>
+        </div>
+
+        <!-- 2-Column Content -->
+        <div class="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <!-- Left: Traditional Spices Photo for Toko Pak Jangguik -->
+          <div class="w-full overflow-hidden rounded-sm shadow-sm bg-[#e9e3d5]">
+            <img
+              src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=1000&q=85"
+              alt="Aneka rempah-rempah tradisional melimpah di Toko Pak Jangguik"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x650/644E32/FFFDF2?text=Rempah+Toko+Pak+Jangguik';"
+              class="w-full h-[320px] sm:h-[420px] lg:h-[460px] object-cover"
+            />
+          </div>
+
+          <!-- Right: Title + Olive Brown Box -->
+          <div class="flex flex-col">
+            <h3 class="text-textDark font-sans font-normal text-3xl sm:text-4xl md:text-[42px] text-center lg:text-center mb-4 sm:mb-5 tracking-tight">
+              Toko Pak Jangguik
+            </h3>
+            <div class="bg-oliveBrown text-white font-serif p-7 sm:p-10 md:p-12 rounded-sm shadow-sm leading-relaxed text-sm sm:text-base md:text-[17px] space-y-1">
+              <p>
+                Pak Jangguik adalah usaha perdagangan rempah-rempah tradisional yang berdiri sejak tahun 2017 dan berlokasi di Pasar Sayur Lama, Kelurahan Pasar Baru, Padang Panjang Barat.
+              </p>
+              <p>
+                Dikelola secara ramping dan sigap dengan 1 karyawan yang bersifat fleksibel, Pak Jangguik menjaga pelayanan yang ramah, langsung, dan responsif bagi setiap pelanggan baik untuk pembelian harian oleh ibu rumah tangga maupun transaksi dalam skala lebih besar bersama pengepul, petani, perusahaan, dan eksportir
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION "Available Product" -->
+    <section id="available-product" class="w-full bg-cream pt-6 pb-20 sm:pb-24">
+      <div class="w-full max-w-[1280px] mx-auto px-6 sm:px-10 md:px-12">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pb-3 border-b border-textDark">
+          <h2 class="text-textDark font-sans font-normal text-3xl sm:text-4xl md:text-[42px] tracking-tight">
+            Available Product
+          </h2>
+          <p class="text-textDark font-sans text-xs sm:text-sm md:text-[15px]">
+            Rempah dan Kopi Pilihan dari Bumi Nusantara
+          </p>
+        </div>
+
+        <!-- 2-Column Square Category Cards -->
+        <div class="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">
+          <!-- Card 1: REMPAH -->
+          <a
+            href="#rempah"
+            class="category-card relative block w-full aspect-square overflow-hidden bg-darkBrown group rounded-sm shadow-sm"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=1000&q=80"
+              alt="Rempah pilihan: kayu manis, bunga lawang, dan cengkeh"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x800/462E23/FFFDF2?text=REMPAH';"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-black/35 group-hover:bg-black/45 transition-colors flex items-center justify-center">
+              <span class="text-white font-sans font-bold text-2xl sm:text-3xl tracking-wider uppercase drop-shadow-md">
+                REMPAH
+              </span>
+            </div>
+          </a>
+
+          <!-- Card 2: KOPI -->
+          <a
+            href="#kopi"
+            class="category-card relative block w-full aspect-square overflow-hidden bg-darkBrown group rounded-sm shadow-sm"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1000&q=80"
+              alt="Biji kopi dan bubuk kopi pilihan Nusantara"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x800/462E23/FFFDF2?text=KOPI';"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-black/35 group-hover:bg-black/45 transition-colors flex items-center justify-center">
+              <span class="text-white font-sans font-bold text-2xl sm:text-3xl tracking-wider uppercase drop-shadow-md">
+                KOPI
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION "Rempah" -->
+    <section id="rempah" class="w-full bg-cream py-12 sm:py-16 lg:py-20">
+      <div class="w-full max-w-[1280px] mx-auto px-6 sm:px-10 md:px-12">
+        <!-- Row 1 Header: Rempah -->
+        <div class="pb-3 border-b border-textDark">
+          <h2 class="text-textDark font-sans font-normal text-3xl sm:text-4xl md:text-[42px] tracking-tight">
+            Rempah
+          </h2>
+        </div>
+
+        <!-- Row 1: 4-Column Product Grid -->
+        <div class="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <!-- 1. KULIT MANIS -->
+          <article class="product-card flex flex-col">
+            <div class="w-full aspect-[3/4] overflow-hidden bg-[#e9e3d5] rounded-sm">
+              <img
+                src="https://down-id.img.susercontent.com/file/fd69073e179dd2c359794ffb924ce95f"
+                alt="Kulit Manis (Kayu Manis)"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/644E32/FFFDF2?text=KULIT+MANIS';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="mt-3 text-textDark font-sans font-bold text-xs sm:text-sm uppercase tracking-wide">
+              KULIT MANIS
+            </h3>
+            <p class="mt-1 text-textDark font-sans font-semibold text-xs sm:text-sm">
+              RP 30.000 - RP 40.000/KG
+            </p>
+          </article>
+
+          <!-- 2. CENGKEH -->
+          <article class="product-card flex flex-col">
+            <div class="w-full aspect-[3/4] overflow-hidden bg-[#e9e3d5] rounded-sm">
+              <img
+                src="https://star-laboratories.com/cdn/shop/files/clove_3_d75e803c-441c-4b89-ae52-68098d66a3e7.jpg?v=1717726680&width=1946"
+                alt="Cengkeh Kering"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/644E32/FFFDF2?text=CENGKEH';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="mt-3 text-textDark font-sans font-bold text-xs sm:text-sm uppercase tracking-wide">
+              CENGKEH
+            </h3>
+            <p class="mt-1 text-textDark font-sans font-semibold text-xs sm:text-sm">
+              RP 130.000/KG
+            </p>
+          </article>
+
+          <!-- 3. COKELAT -->
+          <article class="product-card flex flex-col">
+            <div class="w-full aspect-[3/4] overflow-hidden bg-[#e9e3d5] rounded-sm">
+              <img
+                src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//catalog-image/103/MTA-134673358/no_brand_biji_coklat_kering_full01_d0b882a2.jpg"
+                alt="Cokelat (Biji Kakao Kering)"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/644E32/FFFDF2?text=COKELAT';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="mt-3 text-textDark font-sans font-bold text-xs sm:text-sm uppercase tracking-wide">
+              COKELAT
+            </h3>
+            <p class="mt-1 text-textDark font-sans font-semibold text-xs sm:text-sm">
+              RP.75.000/KG
+            </p>
+          </article>
+
+          <!-- 4. BUAH PALA -->
+          <article class="product-card flex flex-col">
+            <div class="w-full aspect-[3/4] overflow-hidden bg-[#e9e3d5] rounded-sm">
+              <img
+                src="https://id-live-01.slatic.net/p/d55da2eaa07438cf3694f37bbf88cf0b.jpg"
+                alt="Buah Pala Kering"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/644E32/FFFDF2?text=BUAH+PALA';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="mt-3 text-textDark font-sans font-bold text-xs sm:text-sm uppercase tracking-wide">
+              BUAH PALA
+            </h3>
+            <p class="mt-1 text-textDark font-sans font-semibold text-xs sm:text-sm">
+              RP 50.000/KG
+            </p>
+          </article>
+        </div>
+
+        <!-- Row 2 Header: Rempah (Second header as in design) -->
+        <div class="mt-16 sm:mt-24 pb-3 border-b border-textDark">
+          <h2 class="text-textDark font-sans font-normal text-3xl sm:text-4xl md:text-[42px] tracking-tight">
+            Rempah
+          </h2>
+        </div>
+
+        <!-- Row 2: 3-Column Product Grid -->
+        <div class="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 max-w-[1040px] mx-auto">
+          <!-- 1. PINANG -->
+          <article class="product-card flex flex-col">
+            <div class="w-full aspect-[3/4] overflow-hidden bg-[#e9e3d5] rounded-sm">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1bKJ9dHHXY2mRozxwoFng2xU-dq-x8U5XpXphj-Kl1g&s=10"
+                alt="Pinang (Areca Nut)"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/644E32/FFFDF2?text=PINANG';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="mt-3 text-textDark font-sans font-bold text-xs sm:text-sm uppercase tracking-wide">
+              PINANG
+            </h3>
+            <p class="mt-1 text-textDark font-sans font-semibold text-xs sm:text-sm">
+              19.000/KG
+            </p>
+          </article>
+
+          <!-- 2. KAPULAGA -->
+          <article class="product-card flex flex-col">
+            <div class="w-full aspect-[3/4] overflow-hidden bg-[#e9e3d5] rounded-sm">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMBamvbcDlO2fSs1PK2yQlyC44Qw-QJmRbEx1IJgNr3A&s=10"
+                alt="Kapulaga (Cardamom Pods)"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/644E32/FFFDF2?text=KAPULAGA';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="mt-3 text-textDark font-sans font-bold text-xs sm:text-sm uppercase tracking-wide">
+              KAPULAGA
+            </h3>
+            <p class="mt-1 text-textDark font-sans font-semibold text-xs sm:text-sm">
+              RP 85.000/KG
+            </p>
+          </article>
+
+          <!-- 3. KEMIRI -->
+          <article class="product-card flex flex-col">
+            <div class="w-full aspect-[3/4] overflow-hidden bg-[#e9e3d5] rounded-sm">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1UDZ9uPHIwXg2DZdYqjBnLVB8QclPJDnF-oDmzTuTRA&s=10"
+                alt="Kemiri (Candlenuts)"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/644E32/FFFDF2?text=KEMIRI';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="mt-3 text-textDark font-sans font-bold text-xs sm:text-sm uppercase tracking-wide">
+              KEMIRI
+            </h3>
+            <p class="mt-1 text-textDark font-sans font-semibold text-xs sm:text-sm">
+              RP 8.000/KG
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION "Kopi" -->
+    <section id="kopi" class="w-full bg-darkBrown text-white py-14 sm:py-20 lg:py-24">
+      <div class="w-full max-w-[1280px] mx-auto px-6 sm:px-10 md:px-12">
+        <!-- Header -->
+        <div class="pb-3 border-b border-white">
+          <h2 class="text-white font-sans font-normal text-3xl sm:text-4xl md:text-[42px] tracking-tight">
+            Kopi
+          </h2>
+        </div>
+
+        <!-- 2-Column Landscape Product Grid -->
+        <div class="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">
+          <!-- 1. KOPI ARABIKA -->
+          <article class="product-card flex flex-col">
+            <div class="w-full aspect-[16/10] overflow-hidden bg-black/20 rounded-sm">
+              <img
+                src="https://tekun.co.id/wp-content/uploads/2023/07/5qr63digk5o.jpg"
+                alt="Kopi Arabika (Biji Kopi Hijau)"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x560/644E32/FFFDF2?text=KOPI+ARABIKA';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="mt-3 text-white font-sans font-bold text-xs sm:text-sm uppercase tracking-wide">
+              KOPI ARABIKA
+            </h3>
+            <p class="mt-1 text-white/95 font-sans font-semibold text-xs sm:text-sm">
+              RP 45.000/KG
+            </p>
+          </article>
+
+          <!-- 2. KOPI ROBUSTA -->
+          <article class="product-card flex flex-col">
+            <div class="w-full aspect-[16/10] overflow-hidden bg-black/20 rounded-sm">
+              <img
+                src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=80"
+                alt="Kopi Robusta (Biji Kopi Sangrai)"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x560/644E32/FFFDF2?text=KOPI+ROBUSTA';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="mt-3 text-white font-sans font-bold text-xs sm:text-sm uppercase tracking-wide">
+              KOPI ROBUSTA
+            </h3>
+            <p class="mt-1 text-white/95 font-sans font-semibold text-xs sm:text-sm">
+              RP 60.000 /KG
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION "Menerima Order" -->
+    <section id="menerima-order" class="w-full bg-cream py-16 sm:py-24 lg:py-28">
+      <div class="w-full max-w-[1280px] mx-auto px-6 sm:px-10 md:px-12">
+        <!-- Header -->
+        <div class="pb-3 border-b border-textDark">
+          <h2 class="text-textDark font-sans font-normal text-4xl sm:text-5xl md:text-[54px] tracking-tight">
+            Menerima Order
+          </h2>
+        </div>
+
+        <!-- Staggered 3-Column Layout on Desktop -->
+        <div class="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 items-center">
+          <!-- Column 1: Pengepul & Perusahaan -->
+          <div class="flex flex-col gap-8 lg:gap-12">
+            <!-- Atas Kiri: Pengepul -->
+            <div class="order-box bg-darkBrown text-white text-center px-7 py-9 sm:px-8 sm:py-11 rounded-sm">
+              <h3 class="font-sans font-bold text-2xl sm:text-[26px] mb-3">
+                Pengepul
+              </h3>
+              <p class="font-sans text-sm sm:text-[15px] leading-relaxed text-white/95">
+                Mitra perdagangan rempah yang memerlukan pasokan dan transaksi barang rempah secara langsung di pasar.
+              </p>
+            </div>
+            <!-- Bawah Kiri: Perusahaan -->
+            <div class="order-box bg-darkBrown text-white text-center px-7 py-9 sm:px-8 sm:py-11 rounded-sm">
+              <h3 class="font-sans font-bold text-2xl sm:text-[26px] mb-3">
+                Perusahaan
+              </h3>
+              <p class="font-sans text-sm sm:text-[15px] leading-relaxed text-white/95">
+                Mendukung kebutuhan barang rempah untuk sektor usaha dan perusahaan yang mencari mitra lokal berpengalaman.
+              </p>
+            </div>
+          </div>
+
+          <!-- Column 2: Petani (Centered Vertically) -->
+          <div class="flex flex-col justify-center">
+            <div class="order-box bg-darkBrown text-white text-center px-7 py-9 sm:px-8 sm:py-11 rounded-sm">
+              <h3 class="font-sans font-bold text-2xl sm:text-[26px] mb-3">
+                Petani
+              </h3>
+              <p class="font-sans text-sm sm:text-[15px] leading-relaxed text-white/95">
+                Menjalin hubungan perdagangan langsung bersama petani sebagai bagian penting dari rantai rempah-rempah.
+              </p>
+            </div>
+          </div>
+
+          <!-- Column 3: Eceran & eksportir -->
+          <div class="flex flex-col gap-8 lg:gap-12">
+            <!-- Atas Kanan: Eceran -->
+            <div class="order-box bg-darkBrown text-white text-center px-7 py-9 sm:px-8 sm:py-11 rounded-sm">
+              <h3 class="font-sans font-bold text-2xl sm:text-[26px] mb-3">
+                Eceran
+              </h3>
+              <p class="font-sans text-sm sm:text-[15px] leading-relaxed text-white/95">
+                Melayani pembelian langsung untuk kebutuhan bumbu dan rempah dapur keluarga sehari-hari.
+              </p>
+            </div>
+            <!-- Bawah Kanan: eksportir -->
+            <div class="order-box bg-darkBrown text-white text-center px-7 py-9 sm:px-8 sm:py-11 rounded-sm">
+              <h3 class="font-sans font-bold text-2xl sm:text-[26px] mb-3">
+                eksportir
+              </h3>
+              <p class="font-sans text-sm sm:text-[15px] leading-relaxed text-white/95">
+                Terbuka bekerja sama dengan pelaku ekspor dalam penyediaan barang rempah dari Padang Panjang Barat.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SECTION "FINDS US HERE" -->
+    <section id="finds-us" class="w-full bg-cream pt-10 pb-20 sm:pb-28">
+      <div class="w-full max-w-[1280px] mx-auto px-6 sm:px-10 md:px-12">
+        <!-- Header -->
+        <div class="pb-3 border-b border-black">
+          <h2 class="text-black font-sans font-normal text-4xl sm:text-5xl md:text-[54px] tracking-tight uppercase">
+            FINDS US HERE
+          </h2>
+        </div>
+
+        <!-- 2-Column Grid -->
+        <div class="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
+          <!-- Left: LOKASI -->
+          <div class="flex flex-col">
+            <h3 class="text-textDark font-sans font-bold text-2xl sm:text-3xl text-center mb-5 tracking-wide uppercase">
+              LOKASI
+            </h3>
+            <div class="bg-warmTaupe text-white font-serif font-bold text-2xl sm:text-3xl lg:text-[32px] leading-snug p-10 sm:p-14 lg:p-16 flex items-center justify-center min-h-[280px] sm:min-h-[360px] rounded-sm shadow-sm">
+              <p>
+                Jln. Imam Bonjol Blok A No. 20, Pasar Sayur Lama, Kel. Pasar Baru, Padang Panjang Barat
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: SISTEM PENJUALAN -->
+          <div class="flex flex-col">
+            <h3 class="text-textDark font-sans font-bold text-2xl sm:text-3xl text-center mb-5 tracking-wide uppercase">
+              SISTEM PENJUALAN
+            </h3>
+            <div class="bg-warmTaupe text-white font-serif font-bold text-2xl sm:text-3xl lg:text-[32px] leading-snug p-10 sm:p-14 lg:p-16 flex items-center justify-center min-h-[280px] sm:min-h-[360px] rounded-sm shadow-sm">
+              <p>
+                Langsung datang ke Toko Pak Jangguik dan bisa menghubungi no cp 081374097213
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER (Split 50/50 Edge-to-Edge) -->
+  <footer class="w-full grid grid-cols-1 md:grid-cols-2 min-h-[460px] lg:min-h-[540px]">
+    <!-- Left 50%: Full-bleed close-up photo of cinnamon, star anise, cloves -->
+    <div class="w-full h-[320px] md:h-auto relative overflow-hidden bg-darkBrown">
+      <img
+        src="https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=1200&q=85"
+        alt="Rempah kayu manis, bunga lawang, dan cengkeh"
+        onerror="this.onerror=null;this.src='https://placehold.co/960x700/644E32/FFFDF2?text=Traditional+Spice';"
+        class="w-full h-full object-cover"
+      />
+    </div>
+
+    <!-- Right 50%: Dark Brown Info Area -->
+    <div class="w-full bg-darkBrown text-white px-8 sm:px-12 lg:px-16 py-12 sm:py-16 flex flex-col justify-between relative">
+      <!-- Top-Right White Logo -->
+      <div class="flex justify-end md:absolute md:top-8 md:right-10 mb-6 md:mb-0">
+        <a href="#" class="text-white hover:opacity-90 transition-opacity" aria-label="Traditional Spice">
+          <svg viewBox="0 0 120 110" class="w-24 h-24 sm:w-28 sm:h-28">
+            <use href="#traditional-spice-logo" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Content Block: Address & Social Media -->
+      <div class="flex flex-col gap-12 sm:gap-16 max-w-xs md:mt-6">
+        <!-- Address -->
+        <div>
+          <h3 class="font-sans font-normal text-xl sm:text-2xl pb-2 border-b border-white mb-4">
+            Address
+          </h3>
+          <p class="font-sans font-bold text-sm sm:text-base leading-relaxed">
+            Jln. Imam Bonjol<br />
+            Blok A No. 20,<br />
+            Pasar Sayur Lama,<br />
+            Kel. Pasar Baru,<br />
+            Padang Panjang<br />
+            Barat
+          </p>
+        </div>
+
+        <!-- Social media -->
+        <div>
+          <h3 class="font-sans font-normal text-xl sm:text-2xl pb-2 border-b border-white mb-4">
+            Social media
+          </h3>
+          <div class="flex items-center gap-4">
+            <!-- Instagram -->
+            <a
+              href="#finds-us"
+              aria-label="Instagram"
+              class="text-white hover:text-cream/80 transition-colors"
+            >
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a
+              href="#finds-us"
+              aria-label="Facebook"
+              class="text-white hover:text-cream/80 transition-colors"
+            >
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+              </svg>
+            </a>
+            <!-- TikTok -->
+            <a
+              href="#finds-us"
+              aria-label="TikTok"
+              class="text-white hover:text-cream/80 transition-colors"
+            >
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.6 8.32c-.92 0-1.78-.3-2.48-.8v3.63a3.65 3.65 0 1 1-3.15-3.61v1.83a1.85 1.85 0 1 0 1.35 1.78V6.5h1.8c.05.98.78 1.82 1.76 1.98.24.04.48.05.72.04v1.8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
